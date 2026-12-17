@@ -1,0 +1,25 @@
+{
+  "cycles": 1,
+  "swings": 4,
+  "distance_m": 0.10482000000000014,
+  "min_margin_mm": 5.555312767919693,
+  "diagonal_pairs": 0,
+  "min_overlap_s": null,
+  "inside_pct": 100.0,
+  "max_roll_deg": 0.38168958621348104,
+  "levels": {
+    "RL": [],
+    "RR": [],
+    "FL": [],
+    "FR": []
+  },
+  "final_heights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "braced": true,
+  "retained": true,
+  "wheel_return": true
+}

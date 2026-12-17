@@ -1,0 +1,1304 @@
+{
+  "/aft_range": {
+    "types": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "pub": [
+      "/aft_ros"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/amcl/transition_event": {
+    "types": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "pub": [
+      "/amcl"
+    ],
+    "sub": []
+  },
+  "/amcl_pose": {
+    "types": [
+      "geometry_msgs/msg/PoseWithCovarianceStamped"
+    ],
+    "pub": [
+      "/amcl"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/assisted_teleop/_action/feedback": {
+    "types": [
+      "nav2_msgs/action/AssistedTeleop_FeedbackMessage"
+    ],
+    "pub": [
+      "/behavior_server"
+    ],
+    "sub": []
+  },
+  "/assisted_teleop/_action/status": {
+    "types": [
+      "action_msgs/msg/GoalStatusArray"
+    ],
+    "pub": [
+      "/behavior_server"
+    ],
+    "sub": []
+  },
+  "/backup/_action/feedback": {
+    "types": [
+      "nav2_msgs/action/BackUp_FeedbackMessage"
+    ],
+    "pub": [
+      "/behavior_server"
+    ],
+    "sub": [
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node"
+    ]
+  },
+  "/backup/_action/status": {
+    "types": [
+      "action_msgs/msg/GoalStatusArray"
+    ],
+    "pub": [
+      "/behavior_server"
+    ],
+    "sub": [
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node"
+    ]
+  },
+  "/behavior_server/transition_event": {
+    "types": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "pub": [
+      "/behavior_server"
+    ],
+    "sub": []
+  },
+  "/behavior_tree_log": {
+    "types": [
+      "nav2_msgs/msg/BehaviorTreeLog"
+    ],
+    "pub": [
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node"
+    ],
+    "sub": []
+  },
+  "/bond": {
+    "types": [
+      "bond/msg/Status"
+    ],
+    "pub": [
+      "/amcl",
+      "/behavior_server",
+      "/bt_navigator",
+      "/controller_server",
+      "/map_server",
+      "/planner_server",
+      "/smoother_server",
+      "/velocity_smoother",
+      "/waypoint_follower"
+    ],
+    "sub": [
+      "/amcl",
+      "/behavior_server",
+      "/bt_navigator",
+      "/controller_server",
+      "/map_server",
+      "/planner_server",
+      "/smoother_server",
+      "/velocity_smoother",
+      "/waypoint_follower"
+    ]
+  },
+  "/bow_range": {
+    "types": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "pub": [
+      "/bow_ros"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/brace": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [
+      "/inspection"
+    ],
+    "sub": [
+      "/inspection_coupler"
+    ]
+  },
+  "/bt_navigator/transition_event": {
+    "types": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "pub": [
+      "/bt_navigator"
+    ],
+    "sub": []
+  },
+  "/clock": {
+    "types": [
+      "rosgraph_msgs/msg/Clock"
+    ],
+    "pub": [
+      "/gazebo"
+    ],
+    "sub": [
+      "/aft_ros",
+      "/amcl",
+      "/behavior_server",
+      "/bow_ros",
+      "/bt_navigator",
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "/camera_ros",
+      "/controller_server",
+      "/drive",
+      "/gazebo",
+      "/gazebo/gazebo_ros_state",
+      "/global_costmap/global_costmap",
+      "/inspection",
+      "/inspection_coupler",
+      "/landing_ros",
+      "/lidar_mask",
+      "/lidar_ros",
+      "/local_costmap/local_costmap",
+      "/map_server",
+      "/peer/peer_balance",
+      "/peer_camera_ros",
+      "/planner_server",
+      "/right_camera_ros",
+      "/robot_state_publisher",
+      "/side_view",
+      "/smoother_server",
+      "/stereo_odometry",
+      "/stern_ros",
+      "/transform_listener_impl_578b939b3180",
+      "/transform_listener_impl_5a1d2301dca0",
+      "/transform_listener_impl_636755914730",
+      "/transform_listener_impl_638a6ff95680",
+      "/transform_listener_impl_64860ded1680",
+      "/velocity_smoother",
+      "/waypoint_follower"
+    ]
+  },
+  "/cmd_vel": {
+    "types": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "pub": [
+      "/behavior_server",
+      "/inspection",
+      "/velocity_smoother"
+    ],
+    "sub": [
+      "/drive"
+    ]
+  },
+  "/cmd_vel_nav": {
+    "types": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "pub": [
+      "/controller_server"
+    ],
+    "sub": [
+      "/velocity_smoother"
+    ]
+  },
+  "/cmd_vel_teleop": {
+    "types": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "pub": [],
+    "sub": [
+      "/behavior_server"
+    ]
+  },
+  "/compute_path_through_poses/_action/feedback": {
+    "types": [
+      "nav2_msgs/action/ComputePathThroughPoses_FeedbackMessage"
+    ],
+    "pub": [
+      "/planner_server"
+    ],
+    "sub": [
+      "/bt_navigator_navigate_through_poses_rclcpp_node"
+    ]
+  },
+  "/compute_path_through_poses/_action/status": {
+    "types": [
+      "action_msgs/msg/GoalStatusArray"
+    ],
+    "pub": [
+      "/planner_server"
+    ],
+    "sub": [
+      "/bt_navigator_navigate_through_poses_rclcpp_node"
+    ]
+  },
+  "/compute_path_to_pose/_action/feedback": {
+    "types": [
+      "nav2_msgs/action/ComputePathToPose_FeedbackMessage"
+    ],
+    "pub": [
+      "/planner_server"
+    ],
+    "sub": [
+      "/bt_navigator_navigate_to_pose_rclcpp_node"
+    ]
+  },
+  "/compute_path_to_pose/_action/status": {
+    "types": [
+      "action_msgs/msg/GoalStatusArray"
+    ],
+    "pub": [
+      "/planner_server"
+    ],
+    "sub": [
+      "/bt_navigator_navigate_to_pose_rclcpp_node"
+    ]
+  },
+  "/controller_server/transition_event": {
+    "types": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "pub": [
+      "/controller_server"
+    ],
+    "sub": []
+  },
+  "/coupled": {
+    "types": [
+      "std_msgs/msg/Bool"
+    ],
+    "pub": [
+      "/inspection_coupler"
+    ],
+    "sub": [
+      "/drive",
+      "/peer/peer_balance"
+    ]
+  },
+  "/drive_on_heading/_action/feedback": {
+    "types": [
+      "nav2_msgs/action/DriveOnHeading_FeedbackMessage"
+    ],
+    "pub": [
+      "/behavior_server"
+    ],
+    "sub": []
+  },
+  "/drive_on_heading/_action/status": {
+    "types": [
+      "action_msgs/msg/GoalStatusArray"
+    ],
+    "pub": [
+      "/behavior_server"
+    ],
+    "sub": []
+  },
+  "/follow_path/_action/feedback": {
+    "types": [
+      "nav2_msgs/action/FollowPath_FeedbackMessage"
+    ],
+    "pub": [
+      "/controller_server"
+    ],
+    "sub": [
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node"
+    ]
+  },
+  "/follow_path/_action/status": {
+    "types": [
+      "action_msgs/msg/GoalStatusArray"
+    ],
+    "pub": [
+      "/controller_server"
+    ],
+    "sub": [
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node"
+    ]
+  },
+  "/follow_waypoints/_action/feedback": {
+    "types": [
+      "nav2_msgs/action/FollowWaypoints_FeedbackMessage"
+    ],
+    "pub": [
+      "/waypoint_follower"
+    ],
+    "sub": []
+  },
+  "/follow_waypoints/_action/status": {
+    "types": [
+      "action_msgs/msg/GoalStatusArray"
+    ],
+    "pub": [
+      "/waypoint_follower"
+    ],
+    "sub": []
+  },
+  "/gazebo/link_states": {
+    "types": [
+      "gazebo_msgs/msg/LinkStates"
+    ],
+    "pub": [
+      "/gazebo/gazebo_ros_state"
+    ],
+    "sub": []
+  },
+  "/gazebo/model_states": {
+    "types": [
+      "gazebo_msgs/msg/ModelStates"
+    ],
+    "pub": [
+      "/gazebo/gazebo_ros_state"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/global_costmap/costmap": {
+    "types": [
+      "nav_msgs/msg/OccupancyGrid"
+    ],
+    "pub": [
+      "/global_costmap/global_costmap"
+    ],
+    "sub": []
+  },
+  "/global_costmap/costmap_raw": {
+    "types": [
+      "nav2_msgs/msg/Costmap"
+    ],
+    "pub": [
+      "/global_costmap/global_costmap"
+    ],
+    "sub": [
+      "/smoother_server"
+    ]
+  },
+  "/global_costmap/costmap_updates": {
+    "types": [
+      "map_msgs/msg/OccupancyGridUpdate"
+    ],
+    "pub": [
+      "/global_costmap/global_costmap"
+    ],
+    "sub": []
+  },
+  "/global_costmap/footprint": {
+    "types": [
+      "geometry_msgs/msg/Polygon"
+    ],
+    "pub": [],
+    "sub": [
+      "/global_costmap/global_costmap"
+    ]
+  },
+  "/global_costmap/global_costmap/transition_event": {
+    "types": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "pub": [
+      "/global_costmap/global_costmap"
+    ],
+    "sub": []
+  },
+  "/global_costmap/published_footprint": {
+    "types": [
+      "geometry_msgs/msg/PolygonStamped"
+    ],
+    "pub": [
+      "/global_costmap/global_costmap"
+    ],
+    "sub": [
+      "/smoother_server"
+    ]
+  },
+  "/goal_pose": {
+    "types": [
+      "geometry_msgs/msg/PoseStamped"
+    ],
+    "pub": [],
+    "sub": [
+      "/bt_navigator"
+    ]
+  },
+  "/inertial": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [
+      "/drive"
+    ],
+    "sub": [
+      "/inspection",
+      "/lidar_mask"
+    ]
+  },
+  "/initialpose": {
+    "types": [
+      "geometry_msgs/msg/PoseWithCovarianceStamped"
+    ],
+    "pub": [
+      "/inspection"
+    ],
+    "sub": [
+      "/amcl"
+    ]
+  },
+  "/joint_states": {
+    "types": [
+      "sensor_msgs/msg/JointState"
+    ],
+    "pub": [],
+    "sub": [
+      "/robot_state_publisher"
+    ]
+  },
+  "/landing_range": {
+    "types": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "pub": [
+      "/landing_ros"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/leg_targets": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [
+      "/inspection"
+    ],
+    "sub": [
+      "/drive"
+    ]
+  },
+  "/local_costmap/clearing_endpoints": {
+    "types": [
+      "sensor_msgs/msg/PointCloud2"
+    ],
+    "pub": [
+      "/local_costmap/local_costmap"
+    ],
+    "sub": []
+  },
+  "/local_costmap/costmap": {
+    "types": [
+      "nav_msgs/msg/OccupancyGrid"
+    ],
+    "pub": [
+      "/local_costmap/local_costmap"
+    ],
+    "sub": []
+  },
+  "/local_costmap/costmap_raw": {
+    "types": [
+      "nav2_msgs/msg/Costmap"
+    ],
+    "pub": [
+      "/local_costmap/local_costmap"
+    ],
+    "sub": [
+      "/behavior_server"
+    ]
+  },
+  "/local_costmap/costmap_updates": {
+    "types": [
+      "map_msgs/msg/OccupancyGridUpdate"
+    ],
+    "pub": [
+      "/local_costmap/local_costmap"
+    ],
+    "sub": []
+  },
+  "/local_costmap/footprint": {
+    "types": [
+      "geometry_msgs/msg/Polygon"
+    ],
+    "pub": [],
+    "sub": [
+      "/local_costmap/local_costmap"
+    ]
+  },
+  "/local_costmap/local_costmap/transition_event": {
+    "types": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "pub": [
+      "/local_costmap/local_costmap"
+    ],
+    "sub": []
+  },
+  "/local_costmap/published_footprint": {
+    "types": [
+      "geometry_msgs/msg/PolygonStamped"
+    ],
+    "pub": [
+      "/local_costmap/local_costmap"
+    ],
+    "sub": [
+      "/behavior_server"
+    ]
+  },
+  "/local_costmap/voxel_grid": {
+    "types": [
+      "nav2_msgs/msg/VoxelGrid"
+    ],
+    "pub": [
+      "/local_costmap/local_costmap"
+    ],
+    "sub": []
+  },
+  "/lookahead_collision_arc": {
+    "types": [
+      "nav_msgs/msg/Path"
+    ],
+    "pub": [
+      "/controller_server"
+    ],
+    "sub": []
+  },
+  "/lookahead_point": {
+    "types": [
+      "geometry_msgs/msg/PointStamped"
+    ],
+    "pub": [
+      "/controller_server"
+    ],
+    "sub": []
+  },
+  "/map": {
+    "types": [
+      "nav_msgs/msg/OccupancyGrid"
+    ],
+    "pub": [
+      "/map_server"
+    ],
+    "sub": [
+      "/amcl",
+      "/global_costmap/global_costmap",
+      "/inspection"
+    ]
+  },
+  "/map_server/transition_event": {
+    "types": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "pub": [
+      "/map_server"
+    ],
+    "sub": []
+  },
+  "/mechanism": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [
+      "/inspection_coupler"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/navigate_through_poses/_action/feedback": {
+    "types": [
+      "nav2_msgs/action/NavigateThroughPoses_FeedbackMessage"
+    ],
+    "pub": [
+      "/bt_navigator"
+    ],
+    "sub": []
+  },
+  "/navigate_through_poses/_action/status": {
+    "types": [
+      "action_msgs/msg/GoalStatusArray"
+    ],
+    "pub": [
+      "/bt_navigator"
+    ],
+    "sub": []
+  },
+  "/navigate_to_pose/_action/feedback": {
+    "types": [
+      "nav2_msgs/action/NavigateToPose_FeedbackMessage"
+    ],
+    "pub": [
+      "/bt_navigator"
+    ],
+    "sub": [
+      "/bt_navigator",
+      "/inspection",
+      "/waypoint_follower"
+    ]
+  },
+  "/navigate_to_pose/_action/status": {
+    "types": [
+      "action_msgs/msg/GoalStatusArray"
+    ],
+    "pub": [
+      "/bt_navigator"
+    ],
+    "sub": [
+      "/bt_navigator",
+      "/inspection",
+      "/waypoint_follower"
+    ]
+  },
+  "/odom": {
+    "types": [
+      "nav_msgs/msg/Odometry"
+    ],
+    "pub": [
+      "/drive"
+    ],
+    "sub": [
+      "/bt_navigator",
+      "/controller_server",
+      "/inspection"
+    ]
+  },
+  "/parameter_events": {
+    "types": [
+      "rcl_interfaces/msg/ParameterEvent"
+    ],
+    "pub": [
+      "/aft_ros",
+      "/amcl",
+      "/behavior_server",
+      "/bow_ros",
+      "/bt_navigator",
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "/camera_ros",
+      "/controller_server",
+      "/drive",
+      "/gazebo",
+      "/gazebo/gazebo_ros_state",
+      "/global_costmap/global_costmap",
+      "/inspection",
+      "/inspection_coupler",
+      "/landing_ros",
+      "/lidar_mask",
+      "/lidar_ros",
+      "/local_costmap/local_costmap",
+      "/map_server",
+      "/peer/peer_balance",
+      "/peer_camera_ros",
+      "/planner_server",
+      "/right_camera_ros",
+      "/robot_state_publisher",
+      "/side_view",
+      "/smoother_server",
+      "/stereo_odometry",
+      "/stern_ros",
+      "/velocity_smoother",
+      "/waypoint_follower"
+    ],
+    "sub": [
+      "/aft_ros",
+      "/amcl",
+      "/behavior_server",
+      "/bow_ros",
+      "/bt_navigator",
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "/camera_ros",
+      "/controller_server",
+      "/drive",
+      "/gazebo",
+      "/gazebo/gazebo_ros_state",
+      "/global_costmap/global_costmap",
+      "/inspection_coupler",
+      "/landing_ros",
+      "/lidar_ros",
+      "/local_costmap/local_costmap",
+      "/map_server",
+      "/peer/peer_balance",
+      "/peer_camera_ros",
+      "/planner_server",
+      "/right_camera_ros",
+      "/robot_state_publisher",
+      "/side_view",
+      "/smoother_server",
+      "/stern_ros",
+      "/transform_listener_impl_578b939b3180",
+      "/transform_listener_impl_5a1d2301dca0",
+      "/transform_listener_impl_636755914730",
+      "/transform_listener_impl_638a6ff95680",
+      "/transform_listener_impl_64860ded1680",
+      "/velocity_smoother",
+      "/waypoint_follower"
+    ]
+  },
+  "/particle_cloud": {
+    "types": [
+      "nav2_msgs/msg/ParticleCloud"
+    ],
+    "pub": [
+      "/amcl"
+    ],
+    "sub": []
+  },
+  "/peer/cmd_vel": {
+    "types": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "pub": [
+      "/inspection"
+    ],
+    "sub": [
+      "/peer/peer_balance"
+    ]
+  },
+  "/peer/inertial": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [
+      "/peer/peer_balance"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/peer/leg_targets": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [
+      "/inspection"
+    ],
+    "sub": [
+      "/peer/peer_balance"
+    ]
+  },
+  "/peer/odom": {
+    "types": [
+      "nav_msgs/msg/Odometry"
+    ],
+    "pub": [
+      "/peer/peer_balance"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/peer_camera/camera_info": {
+    "types": [
+      "sensor_msgs/msg/CameraInfo"
+    ],
+    "pub": [
+      "/peer_camera_ros"
+    ],
+    "sub": []
+  },
+  "/peer_camera/image_raw": {
+    "types": [
+      "sensor_msgs/msg/Image"
+    ],
+    "pub": [
+      "/peer_camera_ros"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/peer_camera/image_raw/compressed": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/peer_camera_ros"
+    ],
+    "sub": []
+  },
+  "/peer_camera/image_raw/compressedDepth": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/peer_camera_ros"
+    ],
+    "sub": []
+  },
+  "/peer_camera/image_raw/theora": {
+    "types": [
+      "theora_image_transport/msg/Packet"
+    ],
+    "pub": [
+      "/peer_camera_ros"
+    ],
+    "sub": []
+  },
+  "/performance_metrics": {
+    "types": [
+      "gazebo_msgs/msg/PerformanceMetrics"
+    ],
+    "pub": [
+      "/gazebo"
+    ],
+    "sub": []
+  },
+  "/plan": {
+    "types": [
+      "nav_msgs/msg/Path"
+    ],
+    "pub": [
+      "/planner_server"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/plan_smoothed": {
+    "types": [
+      "nav_msgs/msg/Path"
+    ],
+    "pub": [
+      "/smoother_server"
+    ],
+    "sub": []
+  },
+  "/planner_server/transition_event": {
+    "types": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "pub": [
+      "/planner_server"
+    ],
+    "sub": []
+  },
+  "/preempt_teleop": {
+    "types": [
+      "std_msgs/msg/Empty"
+    ],
+    "pub": [],
+    "sub": [
+      "/behavior_server"
+    ]
+  },
+  "/received_global_plan": {
+    "types": [
+      "nav_msgs/msg/Path"
+    ],
+    "pub": [
+      "/controller_server"
+    ],
+    "sub": []
+  },
+  "/right_camera/camera_info": {
+    "types": [
+      "sensor_msgs/msg/CameraInfo"
+    ],
+    "pub": [
+      "/right_camera_ros"
+    ],
+    "sub": []
+  },
+  "/right_camera/image_raw": {
+    "types": [
+      "sensor_msgs/msg/Image"
+    ],
+    "pub": [
+      "/right_camera_ros"
+    ],
+    "sub": [
+      "/stereo_odometry"
+    ]
+  },
+  "/right_camera/image_raw/compressed": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/right_camera_ros"
+    ],
+    "sub": []
+  },
+  "/right_camera/image_raw/compressedDepth": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/right_camera_ros"
+    ],
+    "sub": []
+  },
+  "/right_camera/image_raw/theora": {
+    "types": [
+      "theora_image_transport/msg/Packet"
+    ],
+    "pub": [
+      "/right_camera_ros"
+    ],
+    "sub": []
+  },
+  "/robot_description": {
+    "types": [
+      "std_msgs/msg/String"
+    ],
+    "pub": [
+      "/robot_state_publisher"
+    ],
+    "sub": []
+  },
+  "/rosout": {
+    "types": [
+      "rcl_interfaces/msg/Log"
+    ],
+    "pub": [
+      "/aft_ros",
+      "/amcl",
+      "/behavior_server",
+      "/bow_ros",
+      "/bt_navigator",
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node",
+      "/camera_ros",
+      "/controller_server",
+      "/drive",
+      "/gazebo",
+      "/gazebo/gazebo_ros_state",
+      "/global_costmap/global_costmap",
+      "/inspection",
+      "/inspection_coupler",
+      "/landing_ros",
+      "/lidar_mask",
+      "/lidar_ros",
+      "/local_costmap/local_costmap",
+      "/map_server",
+      "/peer/peer_balance",
+      "/peer_camera_ros",
+      "/planner_server",
+      "/right_camera_ros",
+      "/robot_state_publisher",
+      "/side_view",
+      "/smoother_server",
+      "/stereo_odometry",
+      "/stern_ros",
+      "/transform_listener_impl_578b939b3180",
+      "/transform_listener_impl_5a1d2301dca0",
+      "/transform_listener_impl_636755914730",
+      "/transform_listener_impl_638a6ff95680",
+      "/transform_listener_impl_64860ded1680",
+      "/velocity_smoother",
+      "/waypoint_follower"
+    ],
+    "sub": []
+  },
+  "/scan": {
+    "types": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "pub": [
+      "/lidar_mask"
+    ],
+    "sub": [
+      "/amcl",
+      "/global_costmap/global_costmap",
+      "/inspection",
+      "/local_costmap/local_costmap"
+    ]
+  },
+  "/scan_raw": {
+    "types": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "pub": [
+      "/lidar_ros"
+    ],
+    "sub": [
+      "/lidar_mask"
+    ]
+  },
+  "/servo_targets": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [
+      "/inspection"
+    ],
+    "sub": [
+      "/inspection_coupler"
+    ]
+  },
+  "/smooth_path/_action/feedback": {
+    "types": [
+      "nav2_msgs/action/SmoothPath_FeedbackMessage"
+    ],
+    "pub": [
+      "/smoother_server"
+    ],
+    "sub": []
+  },
+  "/smooth_path/_action/status": {
+    "types": [
+      "action_msgs/msg/GoalStatusArray"
+    ],
+    "pub": [
+      "/smoother_server"
+    ],
+    "sub": []
+  },
+  "/smoother_server/transition_event": {
+    "types": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "pub": [
+      "/smoother_server"
+    ],
+    "sub": []
+  },
+  "/speed_limit": {
+    "types": [
+      "nav2_msgs/msg/SpeedLimit"
+    ],
+    "pub": [],
+    "sub": [
+      "/controller_server"
+    ]
+  },
+  "/spin/_action/feedback": {
+    "types": [
+      "nav2_msgs/action/Spin_FeedbackMessage"
+    ],
+    "pub": [
+      "/behavior_server"
+    ],
+    "sub": [
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node"
+    ]
+  },
+  "/spin/_action/status": {
+    "types": [
+      "action_msgs/msg/GoalStatusArray"
+    ],
+    "pub": [
+      "/behavior_server"
+    ],
+    "sub": [
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node"
+    ]
+  },
+  "/stern_range": {
+    "types": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "pub": [
+      "/stern_ros"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/tf": {
+    "types": [
+      "tf2_msgs/msg/TFMessage"
+    ],
+    "pub": [
+      "/amcl",
+      "/drive",
+      "/lidar_mask",
+      "/robot_state_publisher"
+    ],
+    "sub": [
+      "/bt_navigator",
+      "/inspection",
+      "/transform_listener_impl_578b939b3180",
+      "/transform_listener_impl_5a1d2301dca0",
+      "/transform_listener_impl_636755914730",
+      "/transform_listener_impl_638a6ff95680",
+      "/transform_listener_impl_64860ded1680"
+    ]
+  },
+  "/tf_static": {
+    "types": [
+      "tf2_msgs/msg/TFMessage"
+    ],
+    "pub": [
+      "/robot_state_publisher"
+    ],
+    "sub": [
+      "/bt_navigator",
+      "/inspection",
+      "/transform_listener_impl_578b939b3180",
+      "/transform_listener_impl_5a1d2301dca0",
+      "/transform_listener_impl_636755914730",
+      "/transform_listener_impl_638a6ff95680",
+      "/transform_listener_impl_64860ded1680"
+    ]
+  },
+  "/velocity_smoother/transition_event": {
+    "types": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "pub": [
+      "/velocity_smoother"
+    ],
+    "sub": []
+  },
+  "/vo_twist": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [
+      "/stereo_odometry"
+    ],
+    "sub": [
+      "/drive"
+    ]
+  },
+  "/wait/_action/feedback": {
+    "types": [
+      "nav2_msgs/action/Wait_FeedbackMessage"
+    ],
+    "pub": [
+      "/behavior_server"
+    ],
+    "sub": [
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node"
+    ]
+  },
+  "/wait/_action/status": {
+    "types": [
+      "action_msgs/msg/GoalStatusArray"
+    ],
+    "pub": [
+      "/behavior_server"
+    ],
+    "sub": [
+      "/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/bt_navigator_navigate_to_pose_rclcpp_node"
+    ]
+  },
+  "/waypoint_follower/transition_event": {
+    "types": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "pub": [
+      "/waypoint_follower"
+    ],
+    "sub": []
+  },
+  "/wheelleg_camera/camera_info": {
+    "types": [
+      "sensor_msgs/msg/CameraInfo"
+    ],
+    "pub": [
+      "/camera_ros"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/wheelleg_camera/image_raw": {
+    "types": [
+      "sensor_msgs/msg/Image"
+    ],
+    "pub": [
+      "/camera_ros"
+    ],
+    "sub": [
+      "/inspection",
+      "/stereo_odometry"
+    ]
+  },
+  "/wheelleg_camera/image_raw/compressed": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/camera_ros"
+    ],
+    "sub": []
+  },
+  "/wheelleg_camera/image_raw/compressedDepth": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/camera_ros"
+    ],
+    "sub": []
+  },
+  "/wheelleg_camera/image_raw/theora": {
+    "types": [
+      "theora_image_transport/msg/Packet"
+    ],
+    "pub": [
+      "/camera_ros"
+    ],
+    "sub": []
+  },
+  "/witness/camera_info": {
+    "types": [
+      "sensor_msgs/msg/CameraInfo"
+    ],
+    "pub": [
+      "/side_view"
+    ],
+    "sub": []
+  },
+  "/witness/image_raw": {
+    "types": [
+      "sensor_msgs/msg/Image"
+    ],
+    "pub": [
+      "/side_view"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/witness/image_raw/compressed": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/side_view"
+    ],
+    "sub": []
+  },
+  "/witness/image_raw/compressedDepth": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/side_view"
+    ],
+    "sub": []
+  },
+  "/witness/image_raw/theora": {
+    "types": [
+      "theora_image_transport/msg/Packet"
+    ],
+    "pub": [
+      "/side_view"
+    ],
+    "sub": []
+  }
+}

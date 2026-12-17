@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="sensor_camera" params="xyz">
+        <link name="camera_link">
+            <visual>
+                <!-- 沿着自己几何中心的位姿 -->
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <!-- 几何形状 -->
+                <geometry>
+                    <box size="0.02 0.10 0.02"/>
+                </geometry>
+                <material name="red"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <box size="0.02 0.10 0.02"/>
+                </geometry>
+            </collision>
+            <xacro:box_inertia m="0.01" w="0.02" h="0.10" d="0.02" />
+        </link>
+
+        <link name="camera_redress_link">
+            <!-- 相机的坐标系的z轴是向前的，所以此处进行调整 -->
+        </link>    
+
+        <joint name="camera_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="camera_link"/>
+            <origin xyz="${xyz}" rpy="0 0 0"/>
+        </joint>
+
+        <joint name="camera_redress_joint" type="fixed">
+            <parent link="camera_link"/>
+            <child link="camera_redress_link"/>
+            <origin xyz="0 0 0" rpy="${-pi/2} 0.0 ${-pi/2}"/>
+        </joint>
+
+
+    </xacro:macro>
+    
+</robot>

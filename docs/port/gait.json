@@ -1,0 +1,63 @@
+{
+  "cycles": 21,
+  "swings": 84,
+  "distance_m": 2.095629999999999,
+  "max_command_mm": 283.48949030382045,
+  "max_command_foot": "RL",
+  "max_command_cycle": 7,
+  "overreach_samples": 0,
+  "max_landing_gap_mm": 0.559,
+  "max_support_gap_mm": 0.27,
+  "min_margin_mm": null,
+  "diagonal_pairs": 42,
+  "min_overlap_s": 0.6700000000000017,
+  "inside_pct": null,
+  "max_roll_deg": 1.700939806404875,
+  "levels": {
+    "RL": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "RR": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "FL": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "FR": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "final_heights": [
+    0.35,
+    0.35,
+    0.349998,
+    0.35
+  ],
+  "braced": true,
+  "retained": true,
+  "wheel_return": true
+}

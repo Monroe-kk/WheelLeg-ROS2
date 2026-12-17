@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海洋装备舱 · 双机巡检与对接回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f5;color:#132f43;font:16px system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:28px}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(20px,3vw,32px);letter-spacing:.02em;margin:8px 0}small,footer,p{color:#476171;line-height:1.75}button,a{cursor:pointer;font:inherit;color:#124151;border:1px solid #c1d3d8;padding:8px 14px;border-radius:9px;background:white;text-decoration:none}button.on,#play{background:#075c61;color:white;border-color:#075c61}nav{margin:18px 0}.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:18px}section{background:white;border-radius:14px;padding:16px;border:1px solid #dde7eb}h3{font-size:16px;margin:0 0 12px}canvas,img{width:100%;display:block;border-radius:6px}#cam{aspect-ratio:4/3;background:#162d40;object-fit:contain}#slider{flex:1;accent-color:#087c81}#controls{margin:12px 0}.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}strong{font-size:24px;display:block}footer{font-size:14px}.teal{color:#007975}.red{color:#ba4817}.blue{color:#344fae}@media(max-width:760px){.grid,.numbers{grid-template-columns:1fr 1fr}.grid{display:block}main{padding:12px}section{margin-bottom:8px}}
+</style>
+<main>
+<header><div><small>哈尔滨工程大学　/　未来技术学院　/　康纭瑞</small><h1>海洋装备舱 · 轮腿机器人首尾对接</h1></div><div><a href="walk.html">轮足动画 ↗</a>　<a href="metrics.json">实测数据 ↗</a></div></header>
+<nav><button data-step="survey0">01　激光建图</button><button data-step="rendezvous">02　B 机就位</button><button data-step="goal1">03　自主巡检</button><button data-step="goal2">04　绕障会合</button><button data-step="visual">05　视觉对接</button><button data-step="lock">06　锁定联动</button><button data-step="crawl_RR">07　四足迈步</button><button data-step="unlock">08　解锁分离</button></nav>
+<div class="grid">
+<section><h3 id="label"></h3><canvas id="chart" width="966" height="726"></canvas><small><b class="teal">━━ A 机</b>　<b class="red">━━ B 机</b>　<b class="blue">┄┄ Nav2 初始计划</b>　浅灰蓝为未知区域</small></section>
+<section><h3 id="view">A 机前视相机</h3><img id="cam" alt="Gazebo 仿真相机实测画面"><div class="row" style="margin-top:10px"><button id="switch">切换对接侧视</button><small id="tip"></small></div></section>
+</div>
+<section id="controls" class="row"><button id="play">播放</button><input id="slider" type="range" min="0" value="0"><span id="time"></span><button id="speed">2×</button></section>
+<section id="telemetry" style="margin-bottom:14px;line-height:1.8;font-variant-numeric:tabular-nums"></section>
+<!--gait-->
+<div class="numbers" id="numbers"></div>
+<div class="grid" style="margin-bottom:16px">
+<section><h3>巡测区与规划轨迹</h3><a style="padding:0;border:0" href="routes.png"><img src="routes.png" alt="巡测与导航轨迹"></a></section>
+<section><h3>双轮力矩与动态平衡</h3><a style="padding:0;border:0" href="balance.png"><img src="balance.png" alt="实测俯仰角、轮速与力矩"></a></section>
+</div>
+<section style="margin-bottom:16px"><h3>三支链与弹簧卡扣 · 物理记录</h3><a style="padding:0;border:0" href="contact.png"><img src="contact.png" alt="机构实测曲线"></a></section>
+<div class="grid" style="margin-bottom:16px"><section><h3>联动结束</h3><img src="transfer.png"></section><section><h3>解锁退离</h3><img src="separated.png"></section></div>
+<!--views-->
+<footer>回放采用实际采样的相机画面和轨迹。建图段显示 SLAM 估计位置，导航段显示 Gazebo 真值，均叠加在最终保存的地图上。切换阶段时仿真重新启动。侧视相机只用于验收。<br>两机使用随腿长调增益、无辅助支撑的四状态 LQR 平衡控制，三支链驱动主动头。三个弹簧滑爪受力张开并回位后，仿真用可轴向旋转的约束保持连接。轮式联动时采用速度和姿态反馈，转四足后锁紧连接并制动轮子，转动约 30° 使对接头释放。<br><br><a href="balance.png">平衡曲线</a>　<a href="pair.png">锁定照片</a>　<a href="align.png">标记识别</a>　<a href="servo.csv">视觉记录</a></footer>
+</main>
+<script>
+const D=/*RUN_DATA*/;
+const $=id=>document.getElementById(id),ctx=$('chart').getContext('2d'),bg=new Image(),s=D.stats;
+const all=D.a.concat(D.b), split=D.a.length;
+let i=0,side=true,playing=false,speed=2,start=0;
+const step=r=>r[1]==='parking'?'turn':r[1]==='approach'?'lock':r[1].startsWith('trot_')?'trot_RR+FL':r[1].startsWith('down_')?'down_RR':['return_capture','return_lock','return_approach'].includes(r[1])?'return_visual':['top_unlock','split'].includes(r[1])?'turn':r[1].startsWith('crawl_')?'crawl_RR':r[1].startsWith('survey')||r[1]=='return'?'survey0':r[1]=='transfer'?'lock':r[1]=='separate'?'unlock':r[1]=='capture'?'visual':r[1];
+const tabs=[...document.querySelectorAll('nav button')];
+const clock=j=>j<split?all[j][0]-all[0][0]:all[j][0]-all[split][0]+all[split-1][0]-all[0][0]+.3;
+const pt=(x,y)=>[(x-D.origin[0])/D.resolution*966/bg.width,726-(y-D.origin[1])/D.resolution*726/bg.height];
+function line(path,c,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=c;ctx.lineWidth=5;path.forEach(p=>ctx.lineTo(...pt(...p)));ctx.stroke();ctx.setLineDash([])}
+function bot(p,c,name){ctx.save();ctx.translate(...pt(...p));ctx.rotate(-p[2]);ctx.fillStyle=c;ctx.strokeStyle='white';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,23,0,7);ctx.fill();ctx.stroke();ctx.fillRect(21,-5,18,10);ctx.rotate(p[2]);ctx.fillStyle='white';ctx.font='bold 25px sans-serif';ctx.fillText(name,-9,9);ctx.restore()}
+function draw(){
+ const r=all[i],map=i<split,rows=all.slice(map?0:split,i+1),phase=step(r);
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(bg,0,0,966,726);
+ if(!map){D.plans.forEach((p,k)=>{if(rows.some(t=>t[1]=='goal'+(k+1)))line(p,'#5264dc',[10,9])});
+ line(rows.map(a=>a.slice(5,7)),'#d95e1f');bot(r.slice(5),'#c6541b','B')}
+ line(rows.map(a=>a.slice(2,4)),'#00847e');bot(r.slice(2,5),'#007973','A');
+ const useSide=side&&['visual','capture','transfer','lock','unlock','separate'].includes(r[1])&&!(s.terrain==='stairs'&&phase==='unlock')&&!map&&r[0]>=D.files.side[0],key=map?'map':useSide?'side':'nav';
+ const frames=D.files[key],t=frames.filter(v=>v<=r[0]+.001).pop()??frames[0];
+ if(t!=null)$('cam').src='frames/'+key+'_'+t.toFixed(3)+'.jpg';
+ $('view').textContent=useSide?'对接区侧视相机':(!map&&s.redock&&rows.some(r=>r[1]==='return_visual')?'B 机前视相机':'A 机前视相机');
+ $('tip').textContent=useSide?'观察接头与共同位移':'进入对接区后可切换侧视';
+ $('switch').textContent=useSide?'切回前视':'切换对接侧视';
+ tabs.forEach(b=>b.classList.toggle('on',b.dataset.step==phase));
+ $('label').textContent=(tabs.find(b=>b.dataset.step==phase)?.innerText||'定位初始化')+'　/　'+(map?'SLAM':'Gazebo')+' 轨迹';
+ $('time').textContent=clock(i).toFixed(1)+' / '+clock(all.length-1).toFixed(1)+' s';
+ const v=D.telemetry[i-split];
+ const near=['visual','lock','unlock','return_visual'].includes(phase);
+ $('telemetry').hidden=!near;
+ if(near && v){
+ const state=v[7]?'三爪锁定':v[8]?'已解锁':v[6]>0?'插入中':'接近中';
+ $('telemetry').textContent=state+'　｜　'+(v[6]>=0?'插入深度 '+v[6]:'距卡扣面 '+(-v[6]))+' mm　｜　驱动关节 '+v.slice(0,3).join('° / ')+'°　｜　卡扣行程 '+v.slice(3,6).join(' / ')+' mm';
+ }
+ $('slider').value=i;
+}
+function play(flag){playing=flag;start=performance.now()-clock(i)*1000/speed;$('play').textContent=playing?'暂停':'播放'}
+function tick(){if(playing){let k=i;while(i+1<all.length&&clock(i+1)<=(performance.now()-start)*speed/1000)i++;if(k!=i)draw();if(i==all.length-1)play(false)}requestAnimationFrame(tick)}
+$('slider').max=all.length-1;$('slider').oninput=e=>{i=+e.target.value;play(false);draw()};
+$('play').onclick=()=>{if(i==all.length-1)i=0;play(!playing)};
+$('speed').onclick=()=>{speed=speed==32?1:speed*2;$('speed').textContent=speed+'×';play(playing)};
+$('switch').onclick=()=>{if(!['visual','lock','unlock'].includes(step(all[i]))||i<split||all[i][0]<D.files.side[0]||s.redock&&step(all[i])==='unlock'){i=all.findIndex(r=>r[1]=='lock');side=true;play(false)}else side=!side;draw()};
+tabs.forEach(b=>b.onclick=()=>{i=all.findIndex(r=>r[1]==b.dataset.step);side=['lock','unlock'].includes(b.dataset.step);play(true);draw()});
+$('numbers').innerHTML=[['巡检点误差',(100*s.goal1.error_m).toFixed(1)+' cm'],['会合点误差',(100*s.goal2.error_m).toFixed(1)+' cm'],['锁止瞬间径向误差',(1000*s.terminal_radial_error_m).toFixed(1)+' mm'],['联动距离 · A 机',(100*s.travel_a_m).toFixed(1)+' cm']].map(([a,b])=>'<section><small>'+a+'</small><strong>'+b+'</strong></section>').join('');
+bg.onload=()=>{i=all.findIndex(r=>r[1]=='lock');draw();tick()};bg.src='map.png';
+</script></html>

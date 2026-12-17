@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="base">
+
+        <link name="foot_print">
+        </link>
+
+        <link name="base_link">
+            <inertial>
+                <origin xyz="0.11899 -0.082493 0.061674" rpy="0 0 0" />
+                <mass value="2.443" />
+                <!-- <inertia ixx="0.0092409" ixy="-1.332E-07" ixz="8.363E-07" iyy="0.013324" iyz="-7.153E-08" izz="0.0082332"/> -->
+                <inertia ixx="0.021979864332168" ixy="-3.16821730464E-07" ixz="1.9891742731760004E-06" iyy="0.03169168721248" iyz="-1.7013707492560003E-07" izz="0.019583008042464"/>
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/base_link.STL"/>
+                </geometry>
+                <material name="white"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/base_link.STL"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="base_link_joint" type="fixed">
+            <parent link="foot_print"/>
+            <child link="base_link"/>
+            <!-- <origin xyz="2 0 0.3" rpy="0 0.3 0"/> -->
+            <!-- <origin xyz="0 0 0.195"/> -->
+            <origin xyz="0 0 0."/>
+        </joint>
+    
+    </xacro:macro>
+
+    
+</robot>

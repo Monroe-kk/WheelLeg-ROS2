@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <gazebo reference="imu_link">
+        <material>Gazebo/Red</material>
+    </gazebo>
+
+    <gazebo reference="camera_link">
+        <material>Gazebo/Red</material>
+    </gazebo>
+
+    <gazebo reference="legl1_">
+        <material>Gazebo/Black</material>
+    </gazebo>
+
+    <gazebo reference="legr1_">
+        <material>Gazebo/Black</material>
+    </gazebo>
+
+    <gazebo reference="legl2_">
+        <material>Gazebo/Blue</material>
+    </gazebo>
+
+    <gazebo reference="legr2_">
+        <material>Gazebo/Blue</material>
+    </gazebo>
+
+    <gazebo reference="legl3_">
+        <material>Gazebo/White</material>
+    </gazebo>
+
+    <gazebo reference="legr3_">
+        <material>Gazebo/White</material>
+    </gazebo>
+
+    <gazebo reference="legl4_">
+        <material>Gazebo/Orange</material>
+    </gazebo>
+
+    <gazebo reference="legr4_">
+        <material>Gazebo/Orange</material>
+    </gazebo>
+
+    <gazebo reference="wheell_">
+        <material>Gazebo/White</material>
+    </gazebo>
+
+    <gazebo reference="wheelr_">
+        <material>Gazebo/White</material>
+    </gazebo>
+
+    <gazebo reference="base_link">
+        <material>Gazebo/White</material>
+    </gazebo>
+
+</robot>

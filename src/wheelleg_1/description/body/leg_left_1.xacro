@@ -1,0 +1,303 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="legl">
+
+        <link name="legl1_">
+            <inertial>
+                <origin xyz="-0 0.010052 0.046489" rpy="0 0 0" />
+                <mass value="0.147" />
+                <inertia ixx="0.00030945" ixy="-3.2823E-21" ixz="1.7618E-19" iyy="0.0003366" iyz="2.2214E-07" izz="3.6284E-05" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl1.STL" />
+                </geometry>
+                <material name="black"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl1.STL" />
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="legl1" type="${joint_leg}">
+            <origin xyz="0.11894 0.04 0.044" rpy="3.14159 -0.63136 -3.14159" />
+            <parent link="base_link" />
+            <child link="legl1_" />
+            <axis xyz="0 1 0" />
+            <limit lower="-${joint_angle_1}" upper="${joint_angle_1}" effort="${joint_effort}" velocity="${joint_velocity}" />
+        </joint>
+
+        <link name="legl2_">
+            <inertial>
+                <origin xyz="0 -0.0073177 -0.034637" rpy="0 0 0"/>
+                <mass value="0.023" />
+                <inertia ixx="1.4733E-05" ixy="-1.1911E-22" ixz="2.5411E-21" iyy="1.587E-05" iyz="1.2203E-07" izz="1.2147E-06" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl2.STL"/>
+                </geometry>
+                <material name="blue"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl2.STL"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="legl2" type="${joint_leg}">
+            <origin xyz="0.11894 0.063 0.044" rpy="-3.14159 -0.29133641 0" />
+            <parent link="base_link" />
+            <child link="legl2_" />
+            <axis xyz="0 1 0" />
+            <limit lower="-${joint_angle_1}" upper="${joint_angle_1}" effort="${joint_effort}" velocity="${joint_velocity}" />
+        </joint>
+
+        <link name="legl3_">
+            <inertial>
+                <origin xyz="0.084831 0.0017136 0.041143" rpy="0 0 0" />
+                <mass value="0.028" />
+                <inertia ixx="1.7521E-05" ixy="6.2485E-07" ixz="-2.3028E-05" iyy="5.1035E-05" iyz="5.0652E-07" izz="3.3784E-05" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl3.STL" />
+                </geometry>
+                <material name="white"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl3.STL" />
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="legl3" type="${joint_leg}">
+            <origin xyz="0 0 -0.086" rpy="0 -0.07997358999999993 -3.14159" />
+            <parent link="legl2_" />
+            <child link="legl3_" />
+            <axis xyz="0 1 0" />
+            <limit lower="-${joint_angle_2}" upper="${joint_angle_2}" effort="${joint_effort}" velocity="${joint_velocity}" />
+        </joint>
+
+        <link name="legl4_">
+            <inertial>
+                <origin xyz="-0.060355 0.005 0.013508" rpy="0 0 0" />
+                <mass value="0.178" />
+                <inertia ixx="0.00014967" ixy="-1.7002E-21" ixz="0.00025867" iyy="0.00078299" iyz="9.5848E-22" izz="0.00063492" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl42.STL" />
+                </geometry>
+                <material name="orange"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl42.STL" />
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="legl4" type="${joint_leg}">
+            <origin xyz="0 0.005 0.154" rpy="0 -0.03950641 0" />
+            <parent link="legl1_" />
+            <child link="legl4_" />
+            <axis xyz="0 1 0" />
+            <limit lower="-${joint_angle_2}" upper="${joint_angle_2}" effort="${joint_effort}" velocity="${joint_velocity}" />
+        </joint>
+
+        <link name="wheell_">
+            <inertial>
+                <origin xyz="0 0.058561 0" rpy="0 0 0" />
+                <mass value="0.384" />
+                <inertia ixx="0.00095573" ixy="-1.0551E-20" ixz="-5.421E-20" iyy="0.0011231" iyz="-5.8761E-20" izz="0.00095573" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/wheell.STL" />
+                </geometry>
+                <material name="white"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/wheell.STL" />
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="wheell" type="${joint_wheel}">
+            <origin xyz="-0.13706 -0.0335 0.04418" rpy="3.1416 0.37625 3.1416" />
+            <parent link="legl4_" />
+            <child link="wheell_" />
+            <axis xyz="0 1 0" />
+            <limit effort="${wheel_effort_max}" velocity="${wheel_velocity_max}"/>
+        </joint>
+    
+    </xacro:macro>
+
+    <xacro:macro name="legl_v1">
+
+        <link name="legl1_">
+            <inertial>
+                <origin xyz="-0 0.010052 0.046489" rpy="0 0 0" />
+                <mass value="0.147" />
+                <inertia ixx="0.00030945" ixy="-3.2823E-21" ixz="1.7618E-19" iyy="0.0003366" iyz="2.2214E-07" izz="3.6284E-05" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl1.STL" />
+                </geometry>
+                <material name="black"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl1.STL" />
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="legl1" type="${joint_leg}">
+            <origin xyz="0.11894 0.04 0.044" rpy="3.14159 -0.63136 -3.14159" />
+            <parent link="base_link" />
+            <child link="legl1_" />
+            <axis xyz="0 1 0" />
+            <limit lower="-${joint_angle}" upper="${joint_angle}" effort="${joint_effort}" velocity="${joint_velocity}" />
+        </joint>
+
+        <link name="legl2_">
+            <inertial>
+                <origin xyz="0 -0.0073177 -0.034637" rpy="0 0 0"/>
+                <mass value="0.023" />
+                <inertia ixx="1.4733E-05" ixy="-1.1911E-22" ixz="2.5411E-21" iyy="1.587E-05" iyz="1.2203E-07" izz="1.2147E-06" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl2.STL"/>
+                </geometry>
+                <material name="blue"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl2.STL"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="legl2" type="${joint_leg}">
+            <origin xyz="0.11894 0.063 0.044" rpy="-3.14159 -0.29133641 0" />
+            <parent link="base_link" />
+            <child link="legl2_" />
+            <axis xyz="0 1 0" />
+            <limit lower="-${joint_angle}" upper="${joint_angle}" effort="${joint_effort}" velocity="${joint_velocity}" />
+        </joint>
+
+        <link name="legl3_">
+            <inertial>
+                <origin xyz="0.084831 0.0017136 0.041143" rpy="0 0 0" />
+                <mass value="0.028" />
+                <inertia ixx="1.7521E-05" ixy="6.2485E-07" ixz="-2.3028E-05" iyy="5.1035E-05" iyz="5.0652E-07" izz="3.3784E-05" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl3.STL" />
+                </geometry>
+                <material name="white"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl3.STL" />
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="legl3" type="${joint_leg}">
+            <origin xyz="0 0 -0.086" rpy="0 -0.07997358999999993 -3.14159" />
+            <parent link="legl2_" />
+            <child link="legl3_" />
+            <axis xyz="0 1 0" />
+            <limit lower="-${joint_angle_2}" upper="${joint_angle_2}" effort="${joint_effort}" velocity="${joint_velocity}" />
+        </joint>
+
+        <link name="legl4_">
+            <inertial>
+                <origin xyz="-0.060355 0.005 0.013508" rpy="0 0 0" />
+                <mass value="0.178" />
+                <inertia ixx="0.00014967" ixy="-1.7002E-21" ixz="0.00025867" iyy="0.00078299" iyz="9.5848E-22" izz="0.00063492" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl42.STL" />
+                </geometry>
+                <material name="orange"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/legl42.STL" />
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="legl4" type="${joint_leg}">
+            <origin xyz="0 0.005 0.154" rpy="0 -0.03950641 0" />
+            <parent link="legl1_" />
+            <child link="legl4_" />
+            <axis xyz="0 1 0" />
+            <limit lower="-${joint_angle_2}" upper="${joint_angle_2}" effort="${joint_effort}" velocity="${joint_velocity}" />
+        </joint>
+
+        <link name="wheell_">
+            <inertial>
+                <origin xyz="0 0.058561 0" rpy="0 0 0" />
+                <mass value="0.384" />
+                <inertia ixx="0.00095573" ixy="-1.0551E-20" ixz="-5.421E-20" iyy="0.0011231" iyz="-5.8761E-20" izz="0.00095573" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/wheell.STL" />
+                </geometry>
+                <material name="white"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="file://$(find wheelleg_1)/meshes/wheell.STL" />
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="wheell" type="${joint_wheel}">
+            <origin xyz="-0.13706 -0.0335 0.04418" rpy="3.1416 0.37625 3.1416" />
+            <parent link="legl4_" />
+            <child link="wheell_" />
+            <axis xyz="0 1 0" />
+            <limit effort="${wheel_effort_max}" velocity="${wheel_velocity_max}"/>
+        </joint>
+    
+    </xacro:macro>
+
+    
+</robot>

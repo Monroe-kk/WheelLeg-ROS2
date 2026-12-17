@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"  name="Myrobot">
+
+    <xacro:include filename="$(find wheelleg_1)/description/body/basis_1.xacro"/>
+    <xacro:include filename="$(find wheelleg_1)/description/body/leg_right_1.xacro"/>
+    <xacro:include filename="$(find wheelleg_1)/description/body/leg_left_1.xacro"/>
+
+    <xacro:include filename="$(find wheelleg_1)/description/parameter/colours.xacro"/>
+    <xacro:include filename="$(find wheelleg_1)/description/parameter/constants.xacro"/>
+    <xacro:include filename="$(find wheelleg_1)/description/parameter/common_inertia.xacro"/>
+
+    <xacro:include filename="$(find wheelleg_1)/description/sensors/imu.xacro"/>
+    <xacro:include filename="$(find wheelleg_1)/description/sensors/camera.xacro"/>
+
+    <xacro:include filename="$(find wheelleg_1)/description/gazebo/gazebo_colors.xacro"/>
+    <xacro:include filename="$(find wheelleg_1)/description/gazebo/gazebo_physics_1.xacro"/>
+    <xacro:include filename="$(find wheelleg_1)/description/gazebo/gazebo_joints.xacro"/>
+    <xacro:include filename="$(find wheelleg_1)/description/gazebo/gazebo_sensors.xacro"/>
+    <xacro:include filename="$(find wheelleg_1)/description/gazebo/gazebo_plugins.xacro"/>
+
+    <xacro:base/>
+    <xacro:legr_v1/>
+    <xacro:legl_v1/>
+    <xacro:sensor_imu xyz="0.15 -0.085 0.008"/>
+    <xacro:sensor_camera xyz="0.2 -0.085 0.142"/>
+    <xacro:sensor_imu_configuration_1 />
+    <xacro:sensor_camera_1 />
+    <xacro:joint_state_publisher />
+    <xacro:hip_torque_controller />
+    <xacro:wheel_torque_controller />
+    <xacro:odometer_msg_publisher />
+
+</robot>

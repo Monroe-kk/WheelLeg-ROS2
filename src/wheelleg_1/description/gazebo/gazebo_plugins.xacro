@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- 关节状态发布插件 -->
+  <xacro:macro name="joint_state_publisher">
+    <gazebo>
+      <plugin name="joints_states_publisher" filename="libgazebo_ros_joint_state_publisher.so">
+        <!-- <ros>
+          <namespace>/speed_wheels</namespace>
+          <remapping>joint_states:=both_wheels</remapping>
+        </ros> -->
+        <update_rate>50</update_rate>
+        
+        <!-- <joint_name>base_link_joint</joint_name> -->
+
+        <joint_name>legl1</joint_name>
+        <joint_name>legl2</joint_name>
+        <joint_name>legl3</joint_name>
+        <joint_name>legl4</joint_name>
+        <joint_name>legl3_legl4_</joint_name>
+        <joint_name>wheell</joint_name>
+
+        <joint_name>legr1</joint_name>
+        <joint_name>legr2</joint_name>
+        <joint_name>legr3</joint_name>
+        <joint_name>legr4</joint_name>
+        <joint_name>legr3_legr4_</joint_name>
+        <joint_name>wheelr</joint_name>
+
+      </plugin>      
+    </gazebo>
+  </xacro:macro>
+
+  <!-- 腿关节位置控制插件 -->
+  <xacro:macro name="joint_position_controller">
+    <gazebo>
+      <plugin name="leg_angle_ctrl" filename="libleg_control_limit2.so">
+        <joint_name_0>legl1</joint_name_0>
+        <joint_name_1>legr1</joint_name_1>
+        <joint_name_2>legl2</joint_name_2>
+        <joint_name_3>legr2</joint_name_3>
+      </plugin>    
+    </gazebo>
+  </xacro:macro>
+
+  <!-- 车轮扭矩控制插件 -->
+  <xacro:macro name="wheel_torque_controller">
+    <gazebo>
+      <plugin name="wheel_torque_ctrl" filename="libwheel_torque_ctrl.so">
+        <wheel_joint_left>wheell</wheel_joint_left> 
+        <wheel_joint_right>wheelr</wheel_joint_right> 
+      </plugin>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- 里程计插件（已关闭 wheel TF 发布） -->
+  <xacro:macro name="odometer_msg_publisher">
+    <gazebo>
+      <plugin name="odometer" filename="libodom_1.so">
+        <!-- Update rate in Hz -->
+        <update_rate>50</update_rate>
+
+        <!-- wheels -->
+        <left_joint>wheell</left_joint>
+        <right_joint>wheelr</right_joint>
+
+        <!-- kinematics -->
+        <wheel_separation>0.349</wheel_separation>
+        <wheel_diameter>0.13</wheel_diameter>
+
+        <!-- output -->
+        <publish_odom>true</publish_odom>
+        <publish_odom_tf>true</publish_odom_tf>
+        <!-- 为避免和 robot_state_publisher 冲突，这里改为 false -->
+        <publish_wheel_tf>false</publish_wheel_tf>
+
+        <odometry_topic>odom</odometry_topic>
+        <odometry_frame>odom</odometry_frame>
+        <robot_base_frame>foot_print</robot_base_frame>
+      </plugin>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- 髋关节扭矩控制插件 -->
+  <xacro:macro name="hip_torque_controller">
+    <gazebo>
+      <!-- ros2 topic pub /hip_torque_ctrl std_msgs/msg/Float64MultiArray '{data: [-2.0, 2.0, -2.0, -2.0]}' -1 -->
+      <plugin name="hip_torque_control" filename="libhip_torque_ctrl.so">
+        <hip_left_1>legl1</hip_left_1>
+        <hip_left_2>legl2</hip_left_2>
+        <hip_right_1>legr1</hip_right_1>
+        <hip_right_2>legr2</hip_right_2>
+      </plugin>   
+    </gazebo>
+  </xacro:macro>
+
+</robot>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 533" width="1200" height="533" role="img">
+<title>双目与里程计 · 由左向右读取</title>
+<rect width="100%" height="100%" fill="white"/>
+<g text-anchor="middle" font-family="DejaVu Sans,Arial,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<path d="M8 44 H1192" stroke="#bfced7" stroke-width="2"/>
+<text x="171" y="31" font-size="25" fill="#234f73" font-weight="bold">发布节点</text>
+<ellipse cx="171" cy="129" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="171" y="137" font-size="25" fill="#122c40">/camera_ros</text>
+<ellipse cx="171" cy="249" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="171" y="257" font-size="25" fill="#122c40">/right_camera_ros</text>
+<ellipse cx="171" cy="329" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="171" y="337" font-size="25" fill="#122c40">/stereo_odometry</text>
+<ellipse cx="171" cy="449" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="171" y="457" font-size="25" fill="#122c40">/drive</text>
+<text x="600" y="31" font-size="25" fill="#087165" font-weight="bold">话题</text>
+<rect x="396" y="103" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="137" font-size="24" fill="#122c40">/wheelleg_camera/image_raw</text>
+<rect x="396" y="223" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="257" font-size="25" fill="#122c40">/right_camera/image_raw</text>
+<rect x="396" y="303" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="337" font-size="25" fill="#122c40">/vo_twist</text>
+<rect x="396" y="383" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="417" font-size="25" fill="#122c40">/odom</text>
+<rect x="396" y="463" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="497" font-size="25" fill="#122c40">/inertial</text>
+<text x="1029" y="31" font-size="25" fill="#234f73" font-weight="bold">订阅节点</text>
+<ellipse cx="1029" cy="89" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="97" font-size="25" fill="#122c40">/inspection</text>
+<ellipse cx="1029" cy="169" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="177" font-size="25" fill="#122c40">/stereo_odometry</text>
+<ellipse cx="1029" cy="249" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="257" font-size="25" fill="#122c40">/stereo_odometry</text>
+<ellipse cx="1029" cy="329" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="337" font-size="25" fill="#122c40">/drive</text>
+<ellipse cx="1029" cy="409" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="417" font-size="25" fill="#122c40">/inspection</text>
+<ellipse cx="1029" cy="489" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="497" font-size="25" fill="#122c40">/lidar_mask</text>
+<path d="M336 129 L384 129" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 129 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M336 249 L384 249" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 249 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M336 329 L384 329" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 329 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M365 409 L365 489" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M336 449 L365 449" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M365 409 L384 409" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 409 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M365 489 L384 489" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 489 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M834 89 L834 169" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M805 129 L834 129" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M834 89 L853 89" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 89 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M834 169 L853 169" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 169 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M805 249 L853 249" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 249 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M805 329 L853 329" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 329 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M805 409 L853 409" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 409 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M805 489 L853 489" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 489 l-14 -7 v14 z" fill="#364f62"/>
+</g>
+</svg>

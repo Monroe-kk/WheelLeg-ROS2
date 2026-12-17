@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轮腿合体 · 实测步态</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e2031;color:#edf5fa;font:16px system-ui,sans-serif}main{max-width:1192px;margin:auto;padding:2.4vw}header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}small,p{color:#acc5d3}small{letter-spacing:1px}h1{font-size:clamp(21px,3vw,34px);margin:6px 0 15px}canvas{display:block;width:100%;border-radius:16px;margin:12px 0 18px;background:#f0f6f7}button,a{display:inline-block;cursor:pointer;text-decoration:none;color:#fff;background:#233f52;padding:9px 16px;font:inherit;border-radius:8px;border:1px solid #466175}button:hover,a:hover{background:#31566e}#play{background:#087871;border-color:#28ad9d}input{flex:1;min-width:110px;accent-color:#5ddac3}p{font-size:14px;line-height:1.8}#stamp{font-variant-numeric:tabular-nums}footer{margin:18px 0 12px}img{width:100%;border-radius:13px}#images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:12px}
+</style>
+<main><header><div><small>哈尔滨工程大学　 /　 未来技术学院　 /　 康纭瑞</small><h1 id="heading">双机合体 · 轮足切换</h1></div><a href="index.html">建图与导航回放 ↗</a></header>
+<canvas id="panel" width="1344" height="688"></canvas>
+<nav><button id="play">播放</button><button id="speed">2×</button><input id="bar" type="range" min="0" value="0"><span id="stamp"></span></nav>
+<footer id="jump"></footer>
+<p>侧面示意按 Gazebo 记录的机身姿态和轮心位置绘制。为了看清左右两侧，浅色表示左腿，深色表示右腿。下方为俯视图，圆点是合体重心投影，色块是按轮底离地距离估计的支撑区。图中轮胎和外壳细节经过简化。单击阶段可跳转，拖动进度条可逐帧查看。</p>
+<div id="images"><img src="stride.png" alt="抬腿时刻的姿态重建"></div><p>图片使用实测车体及腿部姿态重新渲染。轮毂花纹与对接机构小件采用参考角度。</p>
+<footer><a href="footsteps.csv">逐步数据 ↗</a><a href="gait.png">轮底轨迹与支撑余量 ↗</a><a href="gait.json">完整统计 ↗</a></footer></main>
+<script>
+const {env,raw,rough,down}=/*TELEMETRY*/;
+const $=s=>document.getElementById(s),g=$('panel').getContext('2d'),end=raw.length-1;
+let i=0,speed=2,playing=false,start=0;
+const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+const text=(x,y,s,c='#183349',size=22,b=550)=>{g.fillStyle=c;g.font=b+' '+size+'px system-ui';g.fillText(s,x,y)};
+const line=(p,c,w)=>{g.beginPath();p.forEach(([x,y])=>g.lineTo(x,y));g.lineWidth=w;g.strokeStyle=c;g.stroke()};
+const circle=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()};
+const floor=x=>Math.max(0,...env.filter(([l,w])=>x>=l&&x<=l+w).map(e=>e[2]));
+const names=['左后','右后','左前','右前'],order=[1,2,0,3],ink='#1c374b',gray='#7494a2';
+function paint(){
+ const a=raw[i],q=a[2],trot=rough&&!down,T=trot?1.70:1.72,dir=down?-1:1,
+     group=(trot?[[1,2],[0,3]]:[[1],[2],[0],[3]])[Math.floor(q/T)]||[],u=q%T;
+ let x0=a[15],z0=(a[18]+a[21])/2,S=615,X=x=>672+(x-x0)*S,Y=z=>442-(z-z0)*S;
+ box(0,0,1344,688,'#f0f6f7');
+ for(let k=Math.ceil((x0-1)*5);k<=(x0+1)*5;k++){let x=X(k/5);box(x,90,1,415,'#dbe7ea');text(x+4,120,(k/5).toFixed(1)+'m',gray,15)}
+ box(0,Y(0),1344,600,'#bccfd4');
+ for(const [x,w,h] of env){box(X(x),Y(h),w*S+1,h*S,'#90aab4');box(X(x),Y(h),w*S,4,'#466278');box(X(x),Y(h),9,5,'#eb9a22')}
+ let feet=names.map((_,k)=>a.slice(3+3*k,6+3*k)),palette=['#bc6a25','#007e82'];
+ function limb(k){
+   let [x,,z]=feet[k],j=k>>1,[bx,bz,p]=a.slice(17+3*j,20+3*j);
+   let hx=bx+dir*.255*Math.sin(p),hz=bz+.255*Math.cos(p);
+   let d=Math.hypot(x-hx,z-hz),theta=Math.atan2(dir*(hx-x),hz-z)+Math.acos(Math.min(1,(d*d+.154**2-.144**2)/(2*d*.154)));
+   let ex=hx-dir*.154*Math.sin(theta),ez=hz-.154*Math.cos(theta),dx=(x-ex)*dir,dz=z-ez,rx=-dir*.5972*(.93969*dx+.34202*dz),rz=-.5972*(-.34202*dx+.93969*dz);
+   let c=k%2?ink:gray,H=[X(hx),Y(hz)],E=[X(ex),Y(ez)],W=[X(x),Y(z)];
+   line([H,[X(hx+rx),Y(hz+rz)],[X(ex+rx),Y(ez+rz)],E],c,8);line([H,E,W],c,13);circle(...E,7,palette[j]);
+   circle(...W,40,c);circle(...W,32,'#b2c8d0');circle(...W,27,c);circle(...W,13,palette[j]);circle(...W,6,'#f1f7fa');
+   if(group.includes(k)&&z-.065-floor(x)>.005){g.strokeStyle='#eb882b';g.lineWidth=4;g.beginPath();g.arc(...W,49,0,7);g.stroke()}
+ }
+ g.lineJoin=g.lineCap='round';limb(0);limb(2);
+ for(let j=0;j<2;j++){
+   let [x,z,p]=a.slice(17+3*j,20+3*j);g.save();g.translate(X(x),Y(z));g.scale(dir*.932,.932);g.rotate(p);
+   box(-98,-249,196,86,ink);box(-98,-249,196,9,palette[j]);box(-40,-260,19,11,gray);box(-67,-298,86,41,ink);
+   box(-70,-328,4,79,gray);box(64,-281,22,32,gray);box(40,-293,58,15,ink);
+   box(j?-199:98,-201,101,21,gray);box(j?-190:135,-211,42,41,palette[j]);if(down)g.scale(-1,1);text(-72,-196,down?(j?'A   前机':'B   后机'):(j?'B   前机':'A   后机'),'#fff',23);
+   g.restore();
+ }
+ limb(1);limb(3);
+ box(0,0,1344,83,'#e1edef');text(32,52,'第 '+a[1]+' / '+raw[end][1]+' 轮',ink,29,700);
+ text(293,52,!group.length?'整体回正':group.map(k=>names[k]).join(' + ')+'腿  ·  '+(u<.715?'重心转移':u<.96?'抬起':u<1.35?'前摆':'落地'),palette[1],27);
+ text(707,51,'步态相位  '+Math.min(20,q).toFixed(1)+' s',ink,23);text(1035,51,'前移  '+(dir*(x0-raw[0][15])).toFixed(3)+' m',ink,23);
+ box(0,516,1344,172,'#fff');text(32,560,'支撑区俯视',ink,23);text(32,601,'●  重心投影',palette[0],20);text(32,644,down?'前进方向  ←':'前进方向  →',gray,19);
+ let xy=feet.map(([x,y])=>[465+338*(x-x0),602-338*(y-a[16])]),hit=feet.map(([x,,z])=>z-.065-floor(x)<.002);
+ let pts=[0,1,3,2].filter(k=>hit[k]).map(k=>xy[k]);if(pts.length===2)line(pts,ink,3);if(pts.length>=3){line(pts.concat([pts[0]]),'#69b6ad',2);g.fillStyle='#c9e9e3';g.fill()}
+ xy.forEach(([x,y],k)=>circle(x,y,10,hit[k]?ink:'#de8734'));circle(465,602,9,palette[0]);
+ for(let k=0;k<4;k++){let j=order[k],x=735+147*k;box(x,551,132,11,group.includes(j)?'#0a8982':'#dae5e9');text(x,604,names[j]+'腿',ink,22);text(x,642,(T*(trot?k>>1:k)).toFixed(2)+' s 起',gray,19)}
+ $('stamp').textContent=a[0].toFixed(1)+' / '+raw[end][0].toFixed(1)+' s';$('bar').value=i
+}
+function play(f){playing=f;start=performance.now()-raw[i][0]*1000/speed;$('play').textContent=f?'暂停':'播放'}
+function tick(){if(playing){let old=i;while(i<end&&raw[i+1][0]*1000<=(performance.now()-start)*speed)i++;if(i!==old)paint();if(i===end)play(false)}requestAnimationFrame(tick)}
+$('bar').max=end;$('bar').oninput=e=>{play(false);i=+e.target.value;paint()};
+$('speed').onclick=()=>{speed=speed===32?1:2*speed;$('speed').textContent=speed+'×';play(playing)};
+$('play').onclick=()=>{if(i===end)i=0;play(!playing)};
+if(rough){
+ $('heading').textContent=down?'慢步下楼 · A 机领队':'Trot 对角上楼 · B 机领队';
+ $('images').innerHTML+='<img src="landing.png" alt="登顶重建">';
+ let dest=down?'walk':'return_walk';
+ $('jump').innerHTML='<a href="'+dest+'.html">'+(down?'看上楼':'看下楼')+' ↗</a>';
+}
+for(let [n,label] of (rough?[[1,'起步'],[3,'前足跨阶'],[9,'四足爬阶'],[15,'前机过渡'],[19,'后机过渡'],[21,'收步']]:[[1,'右后腿'],[1,'左前腿'],[1,'左后腿'],[1,'右前腿']])){let b=document.createElement('button'),phase=rough?0:$('jump').children.length*1.72;b.textContent=label;b.onclick=()=>{i=raw.findIndex(r=>r[1]===n&&r[2]>=phase);if(i<0)i=0;paint();play(true)};$('jump').appendChild(b)}
+paint();tick();
+</script></html>

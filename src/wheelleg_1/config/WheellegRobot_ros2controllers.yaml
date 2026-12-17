@@ -1,0 +1,37 @@
+controller_manager:
+  ros__parameters:  # 注意缩进
+    update_rate: 100  # Hz
+    use_sim_time: true
+
+    WheellegRobot_joint_state_broadcaster:  # 这是一个控制器，将xacro中所有声明的state_interface的数据以话题的方式发布
+      type: joint_state_broadcaster/JointStateBroadcaster
+      use_sim_time: true
+
+    WheellegRobot_effort_controller:  # 这是一个控制器，用于进行力或力矩控制
+      type: effort_controllers/JointGroupEffortController
+    
+    WheellegRobot_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+
+
+WheellegRobot_effort_controller:
+  ros__parameters:
+    joints:
+      - wheell
+      - wheelr
+    command_interfaces:
+      - effort
+    state_interfaces:
+      - position
+      - velocity
+      - effort
+
+WheellegRobot_position_controller:
+  ros__parameters:
+    joints:
+      - legl1
+      - legl2
+      - legr1
+      - legr2
+      

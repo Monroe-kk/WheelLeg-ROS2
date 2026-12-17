@@ -1,0 +1,21 @@
+WheelLeg-ROS2
+Kang Yunrui (康纭瑞), Harbin Engineering University
+Student project on vision-guided docking of wheel-legged robots
+
+The wheelleg_1 assembly and ctrl_blc_2 coefficient table originate in the
+team's earlier wheelleg_ws workspace (maintainer flmd). Their Apache 2.0
+license files are retained. This distribution includes the model resources
+and the gain table used by the demonstration, not the entire earlier workspace.
+The inspection variant reconstructs the legs, sensors and docking interfaces,
+uses Gazebo model and world plugins, and adds ROS 2 navigation, coordination,
+stair experiments, tests, graphs and replays. The source assembly files,
+course report and original research documents are excluded.
+
+Research context
+Chen C, Cao F, Wu H, Xing H. A Wheel-legged Robot Capable of Autonomous
+Docking. ICMA 2025. See section III for the leg kinematics.
+Wu Huaye (吴华烨). 自重构轮腿机器人的运动控制与实验验证.
+Harbin Engineering University, 2025.
+
+ROS 2, Gazebo, Nav2, OpenCV and other runtime dependencies are distributed
+separately under their respective licenses.

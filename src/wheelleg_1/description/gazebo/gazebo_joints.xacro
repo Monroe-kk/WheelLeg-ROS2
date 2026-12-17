@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <gazebo>
+        <joint name='legr3_legr4_' type='revolute'>
+            <pose relative_to='legr3_'>0.13324 0 0.08030 0 0.0 0</pose>
+            <parent>legr3_</parent>
+            <child>legr4_</child>
+            <axis>
+            <xyz>0 1 0</xyz>
+            <limit>
+                <lower>-3</lower>
+                <upper>3</upper>
+                <effort>0</effort>
+                <velocity>0</velocity>
+            </limit>
+            <dynamics>
+                <spring_reference>0</spring_reference>
+                <spring_stiffness>0</spring_stiffness>
+            </dynamics>
+            </axis>
+        </joint>
+    </gazebo>
+
+    <gazebo>
+        <joint name='legl3_legl4_' type='revolute'>
+            <pose relative_to='legl3_'>0.13324 0 0.08030 0 0 0</pose>
+            <parent>legl3_</parent>
+            <child>legl4_</child>
+            <axis>
+            <xyz>0 1 0</xyz>
+            <limit>
+                <lower>-3</lower>
+                <upper>3</upper>
+                <effort>0</effort>
+                <velocity>0</velocity>
+            </limit>
+            <dynamics>
+                <spring_reference>0</spring_reference>
+                <spring_stiffness>0</spring_stiffness>
+            </dynamics>
+            </axis>
+        </joint>
+    </gazebo>
+
+</robot>

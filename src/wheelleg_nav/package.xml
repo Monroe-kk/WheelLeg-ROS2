@@ -1,0 +1,19 @@
+<package format="3">
+  <name>wheelleg_nav</name><version>0.1.0</version>
+  <description>Wheel-leg inspection, SLAM, Nav2 and visual servo in Gazebo Classic</description>
+  <maintainer email="202501625+Monroe-kk@users.noreply.github.com">Kang Yunrui</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>wheelleg_1</exec_depend><exec_depend>gazebo_ros_pkgs</exec_depend>
+  <depend>gazebo_dev</depend><depend>gazebo_ros</depend><depend>rclcpp</depend><depend>std_msgs</depend><exec_depend>gazebo_msgs</exec_depend>
+  <exec_depend>lifecycle_msgs</exec_depend><exec_depend>launch_ros</exec_depend>
+  <exec_depend>xacro</exec_depend><exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend><exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+  <exec_depend>python3-opencv</exec_depend><exec_depend>python3-numpy</exec_depend>
+  <exec_depend>rclpy</exec_depend><depend>tf2_ros</depend>
+  <exec_depend>geometry_msgs</exec_depend><exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend><depend>nav_msgs</depend>
+  <exec_depend>cv_bridge</exec_depend><exec_depend>python3-yaml</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

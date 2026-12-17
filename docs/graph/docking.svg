@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 773" width="1200" height="773" role="img">
+<title>视觉对接 · 由左向右读取</title>
+<rect width="100%" height="100%" fill="white"/>
+<g text-anchor="middle" font-family="DejaVu Sans,Arial,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<path d="M8 44 H1192" stroke="#bfced7" stroke-width="2"/>
+<text x="171" y="31" font-size="25" fill="#234f73" font-weight="bold">发布节点</text>
+<ellipse cx="171" cy="89" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="171" y="97" font-size="25" fill="#122c40">/camera_ros</text>
+<ellipse cx="171" cy="169" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="171" y="177" font-size="25" fill="#122c40">/peer_camera_ros</text>
+<ellipse cx="171" cy="369" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="171" y="377" font-size="25" fill="#122c40">/inspection</text>
+<ellipse cx="171" cy="569" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="171" y="577" font-size="23" fill="#122c40">/inspection_coupler</text>
+<ellipse cx="171" cy="689" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="171" y="697" font-size="23" fill="#122c40">/inspection_coupler</text>
+<text x="600" y="31" font-size="25" fill="#087165" font-weight="bold">话题</text>
+<rect x="396" y="63" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="97" font-size="24" fill="#122c40">/wheelleg_camera/image_raw</text>
+<rect x="396" y="143" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="177" font-size="25" fill="#122c40">/peer_camera/image_raw</text>
+<rect x="396" y="223" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="257" font-size="25" fill="#122c40">/cmd_vel</text>
+<rect x="396" y="303" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="337" font-size="25" fill="#122c40">/peer/cmd_vel</text>
+<rect x="396" y="383" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="417" font-size="25" fill="#122c40">/servo_targets</text>
+<rect x="396" y="463" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="497" font-size="25" fill="#122c40">/brace</text>
+<rect x="396" y="543" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="577" font-size="25" fill="#122c40">/mechanism</text>
+<rect x="396" y="663" width="408" height="52" fill="#ebf8f5" stroke="#087165" stroke-width="2.4"/>
+<text x="600" y="697" font-size="25" fill="#122c40">/coupled</text>
+<text x="1029" y="31" font-size="25" fill="#234f73" font-weight="bold">订阅节点</text>
+<ellipse cx="1029" cy="129" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="137" font-size="25" fill="#122c40">/inspection</text>
+<ellipse cx="1029" cy="249" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="257" font-size="25" fill="#122c40">/drive</text>
+<ellipse cx="1029" cy="329" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="337" font-size="23" fill="#122c40">/peer/peer_balance</text>
+<ellipse cx="1029" cy="449" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="457" font-size="23" fill="#122c40">/inspection_coupler</text>
+<ellipse cx="1029" cy="569" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="577" font-size="25" fill="#122c40">/inspection</text>
+<ellipse cx="1029" cy="649" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="657" font-size="25" fill="#122c40">/drive</text>
+<ellipse cx="1029" cy="729" rx="164" ry="29" fill="#eef5fb" stroke="#234f73" stroke-width="2.4"/>
+<text x="1029" y="737" font-size="23" fill="#122c40">/peer/peer_balance</text>
+<path d="M336 89 L384 89" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 89 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M336 169 L384 169" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 169 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M365 249 L365 489" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M336 369 L365 369" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M365 249 L384 249" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 249 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M365 329 L384 329" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 329 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M365 409 L384 409" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 409 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M365 489 L384 489" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 489 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M336 569 L384 569" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 569 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M336 689 L384 689" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M395 689 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M834 89 L834 169" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M805 89 L834 89" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M805 169 L834 169" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M834 129 L853 129" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 129 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M805 249 L853 249" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 249 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M805 329 L853 329" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 329 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M834 409 L834 489" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M805 409 L834 409" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M805 489 L834 489" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M834 449 L853 449" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 449 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M805 569 L853 569" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 569 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M834 649 L834 729" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M805 689 L834 689" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M834 649 L853 649" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 649 l-14 -7 v14 z" fill="#364f62"/>
+<path d="M834 729 L853 729" fill="none" stroke="#364f62" stroke-width="3" stroke-linecap="square"/>
+<path d="M864 729 l-14 -7 v14 z" fill="#364f62"/>
+</g>
+</svg>

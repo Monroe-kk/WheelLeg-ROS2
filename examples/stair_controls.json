@@ -1,0 +1,133 @@
+{
+  "single": {
+    "folder": "solo07",
+    "robot": "survey",
+    "max_wheel_x_m": 6.33828,
+    "max_tyre_height_mm": 5.699499999999996,
+    "peak_pitch_deg": 46.29498984657052,
+    "both_wheels_cross": false
+  },
+  "coupled_wheels": {
+    "folder": "wheels07guard",
+    "robot": "peer",
+    "max_wheel_x_m": 6.33693,
+    "max_tyre_height_mm": 0.4014999999999991,
+    "peak_pitch_deg": 0.12429058858213922,
+    "both_wheels_cross": false,
+    "run": "wheels07guard",
+    "braced": true,
+    "latched": true,
+    "duration_s": 1.6,
+    "start_x": 6.317780758172896,
+    "max_x": 6.336657889625035,
+    "end_x": 6.336657191314646,
+    "peak_roll_deg": 0.01155925162942582,
+    "stop": "range_stall",
+    "last_phase": "wheel_test",
+    "ode_messages": 0,
+    "command_mps": 0.18
+  },
+  "prior_trials": [
+    {
+      "folder": "wheels07",
+      "robot": "peer",
+      "max_wheel_x_m": 6.3369,
+      "max_tyre_height_mm": 0.45719999999999095,
+      "peak_pitch_deg": 0.22027305138024986,
+      "both_wheels_cross": false,
+      "run": "wheels07",
+      "braced": true,
+      "latched": true,
+      "duration_s": 10.3,
+      "start_x": 6.317250343552271,
+      "max_x": 6.336592563044095,
+      "end_x": 6.336340617695558,
+      "peak_roll_deg": 0.008651032452900788,
+      "stop": null,
+      "last_phase": "wheel_test",
+      "ode_messages": 34
+    },
+    {
+      "folder": "wheels07slow",
+      "robot": "peer",
+      "max_wheel_x_m": 6.33678,
+      "max_tyre_height_mm": 0.4014999999999991,
+      "peak_pitch_deg": 0.04378956000002245,
+      "both_wheels_cross": false,
+      "run": "wheels07slow",
+      "braced": true,
+      "latched": true,
+      "duration_s": 10.3,
+      "start_x": 6.315655687315616,
+      "max_x": 6.336850960459995,
+      "end_x": 6.336683706596345,
+      "peak_roll_deg": 0.009704243471910266,
+      "stop": null,
+      "last_phase": "wheel_test",
+      "ode_messages": 24
+    }
+  ],
+  "coupled_gait": {
+    "cycles": 21,
+    "swings": 84,
+    "distance_m": 2.095629999999999,
+    "max_command_mm": 283.48949030382045,
+    "max_command_foot": "RL",
+    "max_command_cycle": 7,
+    "overreach_samples": 0,
+    "max_landing_gap_mm": 0.559,
+    "max_support_gap_mm": 0.27,
+    "min_margin_mm": null,
+    "diagonal_pairs": 42,
+    "min_overlap_s": 0.6700000000000017,
+    "inside_pct": null,
+    "max_roll_deg": 1.700939806404875,
+    "levels": {
+      "RL": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "RR": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "FL": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "FR": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "final_heights": [
+      0.35,
+      0.35,
+      0.349998,
+      0.35
+    ],
+    "braced": true,
+    "retained": true,
+    "wheel_return": true
+  }
+}

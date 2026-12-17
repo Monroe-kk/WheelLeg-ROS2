@@ -1,0 +1,516 @@
+{
+  "/aft_range": {
+    "types": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "pub": [
+      "/aft_ros"
+    ],
+    "sub": []
+  },
+  "/bow_range": {
+    "types": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "pub": [
+      "/bow_ros"
+    ],
+    "sub": []
+  },
+  "/brace": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [],
+    "sub": [
+      "/inspection_coupler"
+    ]
+  },
+  "/clock": {
+    "types": [
+      "rosgraph_msgs/msg/Clock"
+    ],
+    "pub": [
+      "/gazebo"
+    ],
+    "sub": [
+      "/aft_ros",
+      "/bow_ros",
+      "/camera_ros",
+      "/drive",
+      "/gazebo",
+      "/gazebo/gazebo_ros_state",
+      "/inspection",
+      "/inspection_coupler",
+      "/lidar_mask",
+      "/lidar_ros",
+      "/right_camera_ros",
+      "/robot_state_publisher",
+      "/side_view",
+      "/slam_toolbox",
+      "/stereo_odometry",
+      "/transform_listener_impl_585eb6850e90"
+    ]
+  },
+  "/cmd_vel": {
+    "types": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "pub": [
+      "/inspection"
+    ],
+    "sub": [
+      "/drive"
+    ]
+  },
+  "/coupled": {
+    "types": [
+      "std_msgs/msg/Bool"
+    ],
+    "pub": [
+      "/inspection_coupler"
+    ],
+    "sub": [
+      "/drive"
+    ]
+  },
+  "/gazebo/link_states": {
+    "types": [
+      "gazebo_msgs/msg/LinkStates"
+    ],
+    "pub": [
+      "/gazebo/gazebo_ros_state"
+    ],
+    "sub": []
+  },
+  "/gazebo/model_states": {
+    "types": [
+      "gazebo_msgs/msg/ModelStates"
+    ],
+    "pub": [
+      "/gazebo/gazebo_ros_state"
+    ],
+    "sub": []
+  },
+  "/inertial": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [
+      "/drive"
+    ],
+    "sub": [
+      "/lidar_mask"
+    ]
+  },
+  "/joint_states": {
+    "types": [
+      "sensor_msgs/msg/JointState"
+    ],
+    "pub": [],
+    "sub": [
+      "/robot_state_publisher"
+    ]
+  },
+  "/leg_targets": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [],
+    "sub": [
+      "/drive"
+    ]
+  },
+  "/map": {
+    "types": [
+      "nav_msgs/msg/OccupancyGrid"
+    ],
+    "pub": [
+      "/slam_toolbox"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/map_metadata": {
+    "types": [
+      "nav_msgs/msg/MapMetaData"
+    ],
+    "pub": [
+      "/slam_toolbox"
+    ],
+    "sub": []
+  },
+  "/mechanism": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [
+      "/inspection_coupler"
+    ],
+    "sub": []
+  },
+  "/odom": {
+    "types": [
+      "nav_msgs/msg/Odometry"
+    ],
+    "pub": [
+      "/drive"
+    ],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/parameter_events": {
+    "types": [
+      "rcl_interfaces/msg/ParameterEvent"
+    ],
+    "pub": [
+      "/aft_ros",
+      "/bow_ros",
+      "/camera_ros",
+      "/drive",
+      "/gazebo",
+      "/gazebo/gazebo_ros_state",
+      "/inspection",
+      "/inspection_coupler",
+      "/lidar_mask",
+      "/lidar_ros",
+      "/right_camera_ros",
+      "/robot_state_publisher",
+      "/side_view",
+      "/slam_toolbox",
+      "/stereo_odometry"
+    ],
+    "sub": [
+      "/aft_ros",
+      "/bow_ros",
+      "/camera_ros",
+      "/drive",
+      "/gazebo",
+      "/gazebo/gazebo_ros_state",
+      "/inspection_coupler",
+      "/lidar_ros",
+      "/right_camera_ros",
+      "/robot_state_publisher",
+      "/side_view",
+      "/slam_toolbox",
+      "/transform_listener_impl_585eb6850e90"
+    ]
+  },
+  "/peer/cmd_vel": {
+    "types": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "pub": [
+      "/inspection"
+    ],
+    "sub": []
+  },
+  "/peer/odom": {
+    "types": [
+      "nav_msgs/msg/Odometry"
+    ],
+    "pub": [],
+    "sub": [
+      "/inspection"
+    ]
+  },
+  "/performance_metrics": {
+    "types": [
+      "gazebo_msgs/msg/PerformanceMetrics"
+    ],
+    "pub": [
+      "/gazebo"
+    ],
+    "sub": []
+  },
+  "/pose": {
+    "types": [
+      "geometry_msgs/msg/PoseWithCovarianceStamped"
+    ],
+    "pub": [
+      "/slam_toolbox"
+    ],
+    "sub": []
+  },
+  "/right_camera/camera_info": {
+    "types": [
+      "sensor_msgs/msg/CameraInfo"
+    ],
+    "pub": [
+      "/right_camera_ros"
+    ],
+    "sub": []
+  },
+  "/right_camera/image_raw": {
+    "types": [
+      "sensor_msgs/msg/Image"
+    ],
+    "pub": [
+      "/right_camera_ros"
+    ],
+    "sub": [
+      "/stereo_odometry"
+    ]
+  },
+  "/right_camera/image_raw/compressed": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/right_camera_ros"
+    ],
+    "sub": []
+  },
+  "/right_camera/image_raw/compressedDepth": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/right_camera_ros"
+    ],
+    "sub": []
+  },
+  "/right_camera/image_raw/theora": {
+    "types": [
+      "theora_image_transport/msg/Packet"
+    ],
+    "pub": [
+      "/right_camera_ros"
+    ],
+    "sub": []
+  },
+  "/robot_description": {
+    "types": [
+      "std_msgs/msg/String"
+    ],
+    "pub": [
+      "/robot_state_publisher"
+    ],
+    "sub": []
+  },
+  "/rosout": {
+    "types": [
+      "rcl_interfaces/msg/Log"
+    ],
+    "pub": [
+      "/aft_ros",
+      "/bow_ros",
+      "/camera_ros",
+      "/drive",
+      "/gazebo",
+      "/gazebo/gazebo_ros_state",
+      "/inspection",
+      "/inspection_coupler",
+      "/lidar_mask",
+      "/lidar_ros",
+      "/right_camera_ros",
+      "/robot_state_publisher",
+      "/side_view",
+      "/slam_toolbox",
+      "/stereo_odometry",
+      "/transform_listener_impl_585eb6850e90"
+    ],
+    "sub": []
+  },
+  "/scan": {
+    "types": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "pub": [
+      "/lidar_mask"
+    ],
+    "sub": [
+      "/inspection",
+      "/slam_toolbox"
+    ]
+  },
+  "/scan_raw": {
+    "types": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "pub": [
+      "/lidar_ros"
+    ],
+    "sub": [
+      "/lidar_mask"
+    ]
+  },
+  "/servo_targets": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [],
+    "sub": [
+      "/inspection_coupler"
+    ]
+  },
+  "/slam_toolbox/feedback": {
+    "types": [
+      "visualization_msgs/msg/InteractiveMarkerFeedback"
+    ],
+    "pub": [],
+    "sub": [
+      "/slam_toolbox"
+    ]
+  },
+  "/slam_toolbox/graph_visualization": {
+    "types": [
+      "visualization_msgs/msg/MarkerArray"
+    ],
+    "pub": [
+      "/slam_toolbox"
+    ],
+    "sub": []
+  },
+  "/slam_toolbox/scan_visualization": {
+    "types": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "pub": [
+      "/slam_toolbox"
+    ],
+    "sub": []
+  },
+  "/slam_toolbox/update": {
+    "types": [
+      "visualization_msgs/msg/InteractiveMarkerUpdate"
+    ],
+    "pub": [
+      "/slam_toolbox"
+    ],
+    "sub": []
+  },
+  "/tf": {
+    "types": [
+      "tf2_msgs/msg/TFMessage"
+    ],
+    "pub": [
+      "/drive",
+      "/lidar_mask",
+      "/robot_state_publisher",
+      "/slam_toolbox"
+    ],
+    "sub": [
+      "/inspection",
+      "/transform_listener_impl_585eb6850e90"
+    ]
+  },
+  "/tf_static": {
+    "types": [
+      "tf2_msgs/msg/TFMessage"
+    ],
+    "pub": [
+      "/robot_state_publisher"
+    ],
+    "sub": [
+      "/inspection",
+      "/transform_listener_impl_585eb6850e90"
+    ]
+  },
+  "/vo_twist": {
+    "types": [
+      "std_msgs/msg/Float64MultiArray"
+    ],
+    "pub": [
+      "/stereo_odometry"
+    ],
+    "sub": [
+      "/drive"
+    ]
+  },
+  "/wheelleg_camera/camera_info": {
+    "types": [
+      "sensor_msgs/msg/CameraInfo"
+    ],
+    "pub": [
+      "/camera_ros"
+    ],
+    "sub": []
+  },
+  "/wheelleg_camera/image_raw": {
+    "types": [
+      "sensor_msgs/msg/Image"
+    ],
+    "pub": [
+      "/camera_ros"
+    ],
+    "sub": [
+      "/inspection",
+      "/stereo_odometry"
+    ]
+  },
+  "/wheelleg_camera/image_raw/compressed": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/camera_ros"
+    ],
+    "sub": []
+  },
+  "/wheelleg_camera/image_raw/compressedDepth": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/camera_ros"
+    ],
+    "sub": []
+  },
+  "/wheelleg_camera/image_raw/theora": {
+    "types": [
+      "theora_image_transport/msg/Packet"
+    ],
+    "pub": [
+      "/camera_ros"
+    ],
+    "sub": []
+  },
+  "/witness/camera_info": {
+    "types": [
+      "sensor_msgs/msg/CameraInfo"
+    ],
+    "pub": [
+      "/side_view"
+    ],
+    "sub": []
+  },
+  "/witness/image_raw": {
+    "types": [
+      "sensor_msgs/msg/Image"
+    ],
+    "pub": [
+      "/side_view"
+    ],
+    "sub": []
+  },
+  "/witness/image_raw/compressed": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/side_view"
+    ],
+    "sub": []
+  },
+  "/witness/image_raw/compressedDepth": {
+    "types": [
+      "sensor_msgs/msg/CompressedImage"
+    ],
+    "pub": [
+      "/side_view"
+    ],
+    "sub": []
+  },
+  "/witness/image_raw/theora": {
+    "types": [
+      "theora_image_transport/msg/Packet"
+    ],
+    "pub": [
+      "/side_view"
+    ],
+    "sub": []
+  }
+}
