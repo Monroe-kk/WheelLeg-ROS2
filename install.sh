@@ -66,6 +66,11 @@ bash show_graph.sh --check
 if [[ -z "$DISPLAY" ]]; then echo '提示：Gazebo 相机需要可用的 X11 或 XWayland 桌面。'; fi
 if ((build)); then
     export CMAKE_BUILD_PARALLEL_LEVEL=${CMAKE_BUILD_PARALLEL_LEVEL:-2}
+    # Some ZIP extractors discard Unix permissions. ros2 run resolves
+    # symlinks directly to these entry points in a symlink-install build.
+    for entry in src/wheelleg_nav/scripts/{activate,mission,scan,scene,stereo}.py; do
+        if [[ ! -x "$entry" ]]; then chmod u+x "$entry"; fi
+    done
     colcon list
     colcon build --symlink-install --packages-up-to wheelleg_nav
     source install/setup.bash

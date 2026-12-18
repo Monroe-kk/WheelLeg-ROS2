@@ -34,7 +34,7 @@ B 车让出原地转身的空间，两车各自旋转约 180°。第二次靠近
 
 ## 快速开始
 
-需要 **Ubuntu 22.04、[ROS 2 Humble Desktop](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)** 和能显示 OpenGL 图形的 X11 或 XWayland 桌面。在没有加载其他机器人工作空间的 Bash 终端执行以下命令。若已下载 ZIP，请先解压，在项目根目录从第三行开始。
+需要 **Ubuntu 22.04、[ROS 2 Humble Desktop](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)** 和能显示 OpenGL 图形的 X11 或 XWayland 桌面。在没有加载其他机器人工作空间的 Bash 终端执行以下命令。若已下载 ZIP，请先解压到路径不含空格的目录，在项目根目录从第三行开始。
 
 ~~~bash
 git clone --depth 1 https://github.com/Monroe-kk/WheelLeg-ROS2.git

@@ -69,8 +69,8 @@ def robot(root):
     """
     xml+=f"""
     <gazebo><plugin name="drive" filename="libwheel_lqr.so">
-      <gains>{root}/coefficient.txt</gains><leg_height>0.19</leg_height>
-      <logdir>{root}/{'nav' if (root/'deck.yaml').exists() else 'map'}</logdir>
+      <gains>coefficient.txt</gains><leg_height>0.19</leg_height>
+      <logdir>{'nav' if (root/'deck.yaml').exists() else 'map'}</logdir>
     </plugin></gazebo></robot>"""
     return xml
 
@@ -111,7 +111,7 @@ def world(root):
     <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so">
     <ros><namespace>/gazebo</namespace></ros><update_rate>10</update_rate></plugin>
     </world></sdf>"""
-    return engine_room(out.replace('SOCKZ',str(Z)).replace('OUTPUT',str(root/('mechanism.csv' if (root/'deck.yaml').exists() else 'idle.csv'))))
+    return engine_room(out.replace('SOCKZ',str(Z)).replace('OUTPUT','mechanism.csv' if (root/'deck.yaml').exists() else 'idle.csv'))
 
 def vehicle(root,second):
     # B travels in its local odometry frame. No duplicate global TF publishers.
@@ -188,7 +188,7 @@ def vehicle(root,second):
     # Rear panel, camera-right is peer -Y.
     for i,j in zip(*(bits==0).nonzero()):
         plate(f'tag{i}_{j}',-.197,(2.5-j)*cell,Z+.14+(2.5-i)*cell,.004,cell+.0001,cell+.0001,'0 0 0')
-    ET.ElementTree(sdf).write(root/('peer.sdf' if second else 'survey.sdf'))
+    ET.ElementTree(sdf).write(root/('peer.sdf' if second else 'survey.sdf'), encoding='utf-8')
 
 def rviz_model(root):
     """Use the same visuals for the world and the TF display."""
@@ -216,7 +216,7 @@ def rviz_model(root):
             ET.SubElement(g,obj.tag,{i.tag:i.text for i in obj})
             mat=ET.SubElement(vis,'material',name=v.get('name'))
             ET.SubElement(mat,'color',rgba=v.findtext('material/ambient'))
-    tree.write(root/'display.urdf')
+    tree.write(root/'display.urdf', encoding='utf-8')
 
 if __name__=='__main__':
     root=Path(sys.argv[1])

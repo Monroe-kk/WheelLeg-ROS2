@@ -78,6 +78,20 @@ def rolling(node,x,back=False):
     node.cmd()
     node.cmd(peer=True)
 
+def phase_increment(t,last,feedback,command,down):
+    """Advance at most one 100 Hz setpoint. Hold both axles on stale feedback."""
+    dt=min(.010001,max(0.,t-last))
+    for i,sample in enumerate(reversed(feedback) if down else feedback):
+        # Each IMU packet also contains two encoder-derived leg vectors at 50 Hz.
+        # Never skip the transfer phase to catch up with a delayed DDS callback.
+        if t-sample[0]>.055:
+            return 0.
+        for j in (0,2):
+            k=4*i+j
+            if math.hypot(command[k]-sample[14+j],command[k+1]-sample[15+j])>.019:
+                return 0.
+    return dt
+
 def walk(node,h,down=False):
     rough=bool(os.getenv('ROUGH'))
     trot=rough and not down
@@ -118,6 +132,7 @@ def walk(node,h,down=False):
         for i,pub in enumerate(node.legs[::-1] if down else node.legs):
             pub.publish(Packet(data=coords[4*i:4*i+4]+[float(lock)]))
     neutral=[0.,h,0.,h,0.,.19,0.,.19]
+    coords=neutral
     send(neutral,True)
     node.pause(.35)
     cycles=21 if rough else 1
@@ -150,7 +165,7 @@ def walk(node,h,down=False):
             if t<=last:continue
             if not node.mech[7]:raise RuntimeError('retainer released during gait')
             if max(abs(m[1]) for m in node.inertia)>.48:raise RuntimeError('unsafe pitch')
-            u+=min(.020001,t-last)
+            u+=phase_increment(t,last,node.inertia,coords,down)
             last=t
             coords,foot,center=targets(u,step,heights,[h,.19],trot,turn)
             node.stage=('down_' if down else 'trot_' if trot else 'crawl_')+foot

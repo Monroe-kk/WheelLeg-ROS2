@@ -10,7 +10,7 @@ from ament_index_python.packages import get_package_share_directory as share
 
 
 def setup(context):
-    root = Path(LaunchConfiguration('root').perform(context))
+    root = Path(LaunchConfiguration('root').perform(context)).resolve()
     mode = LaunchConfiguration('mode').perform(context)
     config = Path(share('wheelleg_nav'))/'config'
     sim = {'use_sim_time': True}
@@ -18,7 +18,9 @@ def setup(context):
     height='.351' if platform else '.001'
     actions = [
         Node(package="wheelleg_nav", executable="scan.py", parameters=[sim]),
-        ExecuteProcess(sigterm_timeout="12", cmd=["gzserver", '--lockstep', '--seed', '1317','--verbose', '-s', 'libgazebo_ros_init.so',
+        # spawn_entity re-serializes non-ASCII plugin paths as XML references.
+        # Resolve short filenames directly in this run, independent of the clone path.
+        ExecuteProcess(cwd=str(root), sigterm_timeout="12", cmd=["gzserver", '--lockstep', '--seed', '1317','--verbose', '-s', 'libgazebo_ros_init.so',
                             '-s', 'libgazebo_ros_factory.so', str(root/'deck.world')]),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[sim, {'robot_description': (root/'display.urdf').read_text()}]),
